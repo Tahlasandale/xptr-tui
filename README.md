@@ -2,6 +2,12 @@
 
 Application TUI ultra-légère (Python 3 stdlib + `curses`, zéro dépendance) pour configurer indépendamment chaque périphérique de pointage (`libinput` / `xinput`) sous Xorg (`dwm`, `i3`, etc.) avec **application en direct** et **auto-enregistrement persistant**.
 
+## Aperçu
+
+| Interface principale (périphériques & propriétés `libinput`) | Aperçu export `xorg.conf.d` (`x`) |
+| :---: | :---: |
+| ![Interface principale xptr-tui](docs/screenshots/main.png) | ![Export Xorg xptr-tui](docs/screenshots/xorg-export.png) |
+
 ## Utilisation
 
 ```bash
