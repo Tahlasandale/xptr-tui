@@ -143,7 +143,7 @@ def render_screen(win: Any, state: TuiState, palette: dict[str, int]) -> None:
     # 2. Main two-pane body
     body_y = 1
     body_h = height - 3  # reserve header (1) + status (1) + footer (1)
-    left_w = max(28, min(38, width // 3))
+    left_w = max(24, min(36, int(width * 0.34)))
     right_x = left_w
     right_w = width - left_w
 
@@ -214,8 +214,8 @@ def render_screen(win: Any, state: TuiState, palette: dict[str, int]) -> None:
         elif state.selected_prop_index >= state.prop_scroll_offset + visible_rows:
             state.prop_scroll_offset = state.selected_prop_index - visible_rows + 1
 
-        label_w = max(18, min(28, inner_right_w // 2))
-        widget_w = max(10, inner_right_w - label_w - 3)
+        widget_w = 20 if inner_right_w >= 46 else 15
+        label_w = max(18, inner_right_w - widget_w - 2)
 
         for row_idx in range(visible_rows):
             prop_idx = state.prop_scroll_offset + row_idx
@@ -227,7 +227,7 @@ def render_screen(win: Any, state: TuiState, palette: dict[str, int]) -> None:
             mod_dot = "•" if prop.is_modified_from_default() else " "
             cursor = "▸" if (is_sel and prop_focused) else " "
 
-            label_text = f"{cursor} {mod_dot} {prop.label}"
+            label_text = f"{cursor}{mod_dot} {prop.label}"
             if len(label_text) > label_w:
                 label_text = label_text[: label_w - 1] + "…"
             widget_text = _format_widget(prop, widget_w)
@@ -255,8 +255,13 @@ def render_screen(win: Any, state: TuiState, palette: dict[str, int]) -> None:
     )
     _safe_addnstr(win, status_y, 1, state.status_message.ljust(width - 2), width - 2, status_attr)
 
-    # 4. Footer keybindings
-    footer = " ↑↓/jk Nav │ Tab Pane │ ←→/hl Adjust │ [/] Fine │ Space Toggle │ r Reset │ R Reload │ x Xorg │ q Quit "
+    # 4. Footer keybindings (adaptive to terminal width)
+    if width >= 102:
+        footer = " ↑↓/jk Nav │ Tab Pane │ ←→/hl Adjust │ [/] Fine │ Space Toggle │ r Reset │ R Reload │ x Xorg │ q Quit "
+    elif width >= 74:
+        footer = " ↑↓ Nav │ Tab Pane │ ←→ Adj │ Space Toggle │ r Reset │ x Xorg │ q Quit "
+    else:
+        footer = " ↑↓ Nav │ Tab │ ←→ Adj │ r Reset │ x Xorg │ q Quit "
     _safe_addnstr(win, height - 1, 0, footer.ljust(width), width, c_header)
 
     # 5. Optional Xorg modal overlay

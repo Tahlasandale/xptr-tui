@@ -250,11 +250,9 @@ class XinputBackend:
             except BackendError:
                 continue
             dev = parse_xinput_props(dev_id, name, props_out)
-            # Filter out auxiliary interfaces (e.g. Consumer Control) with no libinput props
-            has_libinput = any(
-                p.xinput_name.startswith("libinput ") for p in dev.properties
-            )
-            if has_libinput or include_virtual:
+            # Filter out auxiliary interfaces (e.g. Consumer Control) without pointer accel
+            has_pointer_accel = dev.get_property("accel_speed") is not None
+            if has_pointer_accel or include_virtual:
                 devices.append(dev)
         return devices
 

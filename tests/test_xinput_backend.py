@@ -87,6 +87,8 @@ SAMPLE_TOUCHPAD_PROPS = """Device 'bcm5974':
 
 SAMPLE_CONSUMER_CONTROL_PROPS = """Device 'Compx 2.4G Receiver Consumer Control':
 \tDevice Enabled (174):\t1
+\tlibinput Natural Scrolling Enabled (310):\t0
+\tlibinput Rotation Angle (293):\t0.000000
 \tDevice Node (298):\t"/dev/input/event4"
 \tDevice Product ID (299):\t9639, 64097
 """
